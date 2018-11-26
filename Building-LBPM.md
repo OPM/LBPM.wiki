@@ -7,6 +7,46 @@ The essential dependencies needed to build LBPM are:
 3.  HDF5
 4.  silo
 
+# Building Dependencies (skip if they are already installed on your system)
+
+1. Download third-party library source files
+
+```
+zlib-1.2.11.tar.gz
+hdf5-1.8.12.tar.gz 
+silo-4.10.2.tar.gz 
+```
+
+2. Set up path where you want to install 
+
+```
+export MPI_DIR=/path/to/mpi/
+export LBPM_ZLIB_DIR=/path/to/zlib
+export LBPM_HDF5_DIR=/path/to/hdf5
+export LBPM_SILO_DIR=/path/to/silo
+```
+
+3. Build third-party library dependencies 
+
+```
+tar -xzvf zlib-1.2.11.tar.gz 
+tar -xzvf hdf5-1.8.12.tar.gz 
+tar -xzvf silo-4.10.2.tar.gz 
+cd ../zlib-1.2.11
+
+./configure --prefix=$LBPM_ZLIB_DIR && make && make install
+
+cd ../hdf5-1.8.12
+
+CC=$MPI_DIR/bin/mpicc  CXX=$MPI_DIR/bin/mpicxx CXXFLAGS="-fPIC -O3 -std=c++14" ./configure --prefix=$LBPM_HDF5_DIR --enable-parallel --enable-shared --with-zlib=$LBPM_ZLIB_DIR && make && make install
+
+cd ../silo-4.10.2-bsd
+
+CC=$MPI_DIR//bin/mpicc  CXX=$MPI_DIR/bin/mpicxx CXXFLAGS="-fPIC -O3 -std=c++14" ./configure --prefix=$LBPM_SILO_DIR -with-hdf5=$LBPM_HDF5_DIR/include,$LBPM_HDF5_DIR/lib --enable-static && make && make install
+```
+ 
+
+# Building LBPM 
 Many HPC systems will include all of these dependencies, and LBPM can be built simply by setting the paths to the associated libraries in the cmake configure line. 
 
 The steps typically used to build LBPM are as follows:
