@@ -72,7 +72,7 @@ The steps typically used to build LBPM are as follows:
         `-D CMAKE_CXX_COMPILER:PATH=mpicxx           \`  
         `-D CMAKE_C_FLAGS="-fPIC"                    \`  
         `-D CMAKE_CXX_FLAGS="-fPIC"                  \`  
-        `-D CMAKE_CXX_STD=11                         \`  
+        `-D CMAKE_CXX_STD=14                         \`  
         `-D USE_MPI=1                                \`  
         `-D USE_TIMER=1                              \`  
             `-D TIMER_DIRECTORY=$LBPM_TIMER_DIR     \`  
@@ -90,7 +90,7 @@ For GPU support, it is necessary to have CUDA along with a GPU-aware MPI impleme
         `-D CMAKE_CXX_COMPILER:PATH=mpicxx           \`  
         `-D CMAKE_C_FLAGS="-fPIC"                    \`  
         `-D CMAKE_CXX_FLAGS="-fPIC"                  \`  
-        `-D CMAKE_CXX_STD=11                         \`  
+        `-D CMAKE_CXX_STD=14                         \`  
         `-D USE_MPI=1                                \`  
         `-D USE_TIMER=1                              \`  
             `-D TIMER_DIRECTORY=$LBPM_TIMER_DIR     \`  
