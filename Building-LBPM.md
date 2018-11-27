@@ -1,4 +1,4 @@
-Sample scripts to configure and build LBPM are included in the `sample_scripts` directory. To build this package, MPI and cmake are required, along with a compiler that supports the C++-11 standard. . Building in source is not supported.
+Sample scripts to configure and build LBPM are included in the `sample_scripts` directory. To build this package, MPI and cmake are required, along with a compiler that supports the C++-14 standard. Building in source is not supported.
 
 The essential dependencies needed to build LBPM are:
 
