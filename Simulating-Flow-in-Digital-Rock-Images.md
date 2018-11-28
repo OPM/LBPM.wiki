@@ -171,7 +171,7 @@ Color {
     alpha = 1e-3;
     beta  = 0.95;
     F = 2.2681e-5, 0, 0.0e-5
-    Restart = true
+    Restart = false
     pBC = 0
     din = 1.0
     dout = 1.0
