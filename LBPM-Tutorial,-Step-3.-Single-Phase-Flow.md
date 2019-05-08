@@ -16,7 +16,7 @@ Domain {
     BC = 0
 }
 ```
-The 
+To launch the test, execute the command
 ```
 mpirun -np 1  $LBPM_DIR/tests/TestPoiseuille poiseuille.db
 ```
@@ -65,3 +65,5 @@ ID flag vz       analytical
 0  b    0.000000 0.000000
 ```
 The final lines produce a direct comparison between the simulated velocity field and the analytical solution. A reasonably accurate solution is obtained for a channel width of 14 voxels. Increasing the resolution will produce more accurate solutions.
+
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-4.-Permeability-Measurement)
