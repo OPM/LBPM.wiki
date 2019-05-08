@@ -1,6 +1,6 @@
 In order to perform simulations using large digital rock images, it is typically necessary to break the volumetric image into sub-regions so that different processing elements can operate on the data in parallel.  This procedure is known as domain decomposition. In LBPM, the domain decomposition is performed using a regular process grid such that each processing element is assigned an equally-sized sub-region of the original image. The volumetric image will thus be sub-divided in a fashion analogous to the image depicted below
 
-<img src="https://user-images.githubusercontent.com/5078261/57404192-a914cd00-71db-11e9-879f-945f6854de77.png" width="480">
+<img src="https://user-images.githubusercontent.com/5078261/57404192-a914cd00-71db-11e9-879f-945f6854de77.png" width="400">
 
 Information regarding the intended domain structure and domain decomposition must be provided to LBPM from an input file.  Input files are available from several of the examples contained in the `example/` directory, usually given the name `input.db`. LBPM relies on a input database structure to provide key information, which are separated by category. The `Domain` category is used to specify information about domain structure, and is required for most tools within LBPM. However, all fields of the input database are not required for all simulation tools. An example of how the `Domain` category of an input database for the Bentheimer rock 
 ```
