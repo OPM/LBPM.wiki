@@ -20,3 +20,6 @@ Domain {
    BC = 0                 // boundary condition type (0 for periodic)
 }
 ```
+here we have added `tolerance`, which is simply a steady-state termination criterion. The absolute relative deviation in the total flow rate is computed at an interval of `1000` timesteps. If the deviation drops below `tolerance` the simulation will exit. 
+
+The time history 
