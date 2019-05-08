@@ -4,13 +4,15 @@ In order to perform simulations using large digital rock images, it is typically
 
 Information regarding the intended domain structure and domain decomposition must be provided to LBPM from an input file.  Input files are available from several of the examples contained in the `example/` directory, usually given the name `input.db`. LBPM relies on a input database structure to provide key information, which are separated by category. The `Domain` category is used to specify information about domain structure, and is required for most tools within LBPM. However, all fields of the input database are not required for all simulation tools. An example of how the `Domain` category of an input database for the Bentheimer rock 
 ```
-Domain{
+Domain {
    Filename = "mask_water_flooded_water_and_oil.raw"  
    ReadType = "16bit"  // data type
    N = 601, 594, 1311  // size of original image
    nproc = 2, 2, 2     // process grid
    n = 300, 297, 300   // sub-domain size
    voxel_length = 7.0  // voxel length (in microns)
+   ReadValues = 0, 1, 2  // labels within the original image
+   WriteValues = 0, 2, 1 // associated labels to be used by LBPM
 }
 ```
 **Note spacing -- spaces should separate assigned variables from `=` and after `,`**
@@ -23,6 +25,9 @@ In order to perform a domain decomposition, it is imperative that the user provi
 2. `N = 601, 594, 1311` -- the size of the input image
 3. `nproc = 2, 2, 2` -- the number of sub-regions in the process grid in each direction
 4. `n = 300, 297, 300` -- the dimensions of the sub-domain
+5. `ReadValues` -- list of labels in the original image
+6. `WriteValues` -- list of labels to be used by LBPM
+
 Since it is not possible to perform domain decomposition without this information, the executable will throw an exception and fail if these fields are not populated. Other fields are optional, but it is a good idea to also provide
 * `ReadType` (default value assigned to `"8bit"`)
 * `voxel_length` (default value assigned to `1.0`)
@@ -36,6 +41,21 @@ mpirun -n 1 lbpm_serial_decomp input.db
 where `input.db` is the input file. Unlike other simulation tools within LBPM, only one MPI process is 
 needed to launch domain decomposition. In most situations there is no compelling advantage to performing domain decomposition in parallel. Successful application should produce the following output:
 ```
+Input media: mask_water_flooded_water_and_oil.raw
+Relabeling 3 values
+oldvalue=0, newvalue =0 
+oldvalue=1, newvalue =2 
+oldvalue=2, newvalue =1 
+Dimensions of segmented image: 601 x 594 x 1311 
+Reading 16-bit input data 
+Read segmented data from mask_water_flooded_water_and_oil.raw 
+Distributing subdomains across 8 processors 
+Process grid: 2 x 2 x 2 
+Subdomain size: 300 x 297 x 300 
+Size of transition region: 0 
+Label=0, Count=188477277 
+Label=1, Count=16753091 
+Label=2, Count=12929600 
 ```
 
 
