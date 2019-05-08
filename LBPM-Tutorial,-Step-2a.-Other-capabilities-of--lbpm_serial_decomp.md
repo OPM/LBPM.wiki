@@ -12,6 +12,7 @@ Domain {
    offset = 100, 100, 0  // offset from the origin for the simulation region
 }
 ```
+
 In this case a single `300x300x300` sub-region will be extracted, for which the first voxel is offset from the origin by `100, 100, 0`. 
 
 A second feature is the ability to create a mixing region at the inlet using a checkerboard pattern. This is useful when running steady-state flow simulations using periodic boundary conditions, especially for low porosity samples. The motivation is that since micro-tomography data is not periodic, the pore-structure will not align along the inlet / outlet when periodic boundary conditions are used. The intended function of the mixing zone is provide fluids with pathways to transition across the non-periodic boundary so that boundary effects do not artificially reduce the permeability of the sample. To specify a mixing zone, the user should specify
@@ -55,3 +56,4 @@ Label=2, Count=14625699
 
 **Note that python provides relatively straightforward mechanisms to manipulate input data prior to ingestion into LBPM.**
 
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-3.-Single-Phase-Flow)
