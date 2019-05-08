@@ -33,6 +33,25 @@ Domain {
    checkerSize = 10       // size of the checker to use
 }
 ```
+The output should reflect that the checkerboard mixing region was created at the z-inlet
+```
+Input media: mask_water_flooded_water_and_oil.raw
+Relabeling 3 values
+oldvalue=0, newvalue =0 
+oldvalue=1, newvalue =2 
+oldvalue=2, newvalue =1 
+Dimensions of segmented image: 601 x 594 x 1311 
+Reading 16-bit input data 
+Read segmented data from mask_water_flooded_water_and_oil.raw 
+Checkerboard pattern at z inlet for 10 layers 
+Distributing subdomains across 8 processors 
+Process grid: 2 x 2 x 2 
+Subdomain size: 300 x 297 x 300 
+Size of transition region: 0 
+Label=0, Count=187032700 
+Label=1, Count=16501569 
+Label=2, Count=14625699 
+```
 
 **Note that python provides relatively straightforward mechanisms to manipulate input data prior to ingestion into LBPM.**
 
