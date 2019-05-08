@@ -18,7 +18,7 @@ Domain {
 ```
 To launch the test, execute the command
 ```
-mpirun -np 1  $LBPM_DIR/tests/TestPoiseuille poiseuille.db
+mpirun -n 1  $LBPM_DIR/tests/TestPoiseuille poiseuille.db
 ```
 output for the unit test is as follows:
 ```
