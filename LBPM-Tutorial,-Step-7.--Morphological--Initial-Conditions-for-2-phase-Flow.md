@@ -126,7 +126,7 @@ You should see a plot as depicted below
 
 <img src="https://user-images.githubusercontent.com/5078261/57488921-cc5f7b00-72b4-11e9-8b7c-ca985df4b2f0.png" width="400">
 
-We can also plot something analogous to a mercury injection capillary curve
+We can also plot the curvature
 ```
 pc=1/M['radius']
 pyplot.figure()
@@ -137,3 +137,7 @@ pyplot.legend()
 pyplot.show()
 ```
 <img src="https://user-images.githubusercontent.com/5078261/57488921-cc5f7b00-72b4-11e9-8b7c-ca985df4b2f0.png" width="400">
+
+This morphological data can be produced very quickly and provides a lot of useful information. We can see that a typical pore throat is only about 2--4 voxels across. Based on this we might explore ways to increase the resolution. We could also use the curvature data to inform boundary conditions, or otherwise inform a simulation plan. Carefully planning a simulation will almost always save time and energy.
+
+[Proceed to next step in tutorial.](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-8.-Simulating-Water-Flooding)
