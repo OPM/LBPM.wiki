@@ -22,6 +22,7 @@ These set the essential parameters for the color model, which govern the fluid v
 * the interfacial tension parameter `alpha` should be less than `5.0e-3`
 * the interfacial width parameter `beta` should be less than `1.0`
 * the magnitude of the external force vector `F` should be less than `1.0e-3` and greater than `1.0e-7`
+
 It is quite possible that you will obtain reasonable results simulating slightly outside of the suggested range. However, it is also possible that the method could become unstable and generate `nan`. If you want to push the boundaries, be sure to monitor your simulation to make sure it has not failed.
 
 The `ComponentLabels` and `ComponentAffinity` fields should be comma separated lists of equal length. There is a one-to-one mapping between the two lists. In this case there is only one immobile (i.e. "solid") label in the input image. Setting `ComponentAffinity = -1.0` will make fluid component B the wetting fluid. `ComponentAffinity`
