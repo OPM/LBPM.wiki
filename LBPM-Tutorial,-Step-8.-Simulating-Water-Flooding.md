@@ -1,0 +1,1 @@
+In the previous tutorial initial conditions were established based on morphological drainage. We now consider how to use this initial configuration of fluids to simulate a water-flooding process. In experimental setting, water is pumped into the sample at a particular flow rate to displace oil from the pore space. 
