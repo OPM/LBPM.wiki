@@ -104,5 +104,30 @@ Note that `lbpm_morphdrain_pp` prints both the saturation and sphere radius. The
 
 The morphological drainage curve produced by `lbpm_morphdrain_pp`is useful in it's own right. This information can be used to better understand the structure of the pore-space *without needing to run an expensive simulation*. For convenience the list of saturation and radius is logged to the file `morphdrain.csv`. We can easily plot the associated curve in python.
 
+1. Load the required modules to ingest the CSV file
+```
+import pandas as pd
+import numpy as np
+from matplotlib import pyplot
+```
+2. Read the file
+```
+M=pd.read_csv("morphdrain.csv",sep=" ")
+```
+3. Plot the data
+```
+pyplot.figure()
+pyplot.plot(M['sw'],M['radius'])
+pyplot.show()
+```
+You should see a plot as depicted below
 
 
+
+We can also plot something like a mercury injection capillary curve
+```
+pc=2/M['radius']
+pyplot.figure()
+pyplot.plot(M['sw'],pc)
+pyplot.show()
+```
