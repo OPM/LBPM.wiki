@@ -22,4 +22,10 @@ Domain {
 ```
 here we have added `tolerance`, which is simply a steady-state termination criterion. The absolute relative deviation in the total flow rate is computed at an interval of `1000` timesteps. If the deviation drops below `tolerance` the simulation will exit. 
 
-The time history 
+To launch the permeability simulation with the desired number of MPI processes, we use `lbpm_permeability_simulator`. Since we have defined the process grid based on `nproc = 2, 2, 2`, we must use 8 MPI processes. 
+```
+mpirun -np 8 lbpm_permeability_simulator input.db
+```
+Successful 
+
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-5.-Assessing-Steady-State-Permeability)
