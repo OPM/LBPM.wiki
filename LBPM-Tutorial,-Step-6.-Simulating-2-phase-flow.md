@@ -41,7 +41,11 @@ Analysis {
 In this case there are essentially three key parameters that a user might potentially want to change.  These are
 * `analysis_interval` determines the timestep interval to simulate before re-analyzing the simulation state
 * `visualization_interval` determines the timestep interval to simulate before writing visualization data
-* `restart_interval`
-More detailed information 
+* `restart_interval` determines how often to write LBM distributions to a checkpoint file so that the simulation
+can be restarted. 
+
+More detailed information on these capabilities will be covered in subsequent parts of the tutorial. 
+
+
 
 [Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-7.--Morphological--Initial-Conditions-for-2-phase-Flow)
