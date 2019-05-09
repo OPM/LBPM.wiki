@@ -118,16 +118,22 @@ M=pd.read_csv("morphdrain.csv",sep=" ")
 ```
 pyplot.figure()
 pyplot.plot(M['sw'],M['radius'])
+pyplot.xlabel('sw')
+pyplot.ylabel('radius')
 pyplot.show()
 ```
 You should see a plot as depicted below
 
+<img src="https://user-images.githubusercontent.com/5078261/57488921-cc5f7b00-72b4-11e9-8b7c-ca985df4b2f0.png" width="400">
 
-
-We can also plot something like a mercury injection capillary curve
+We can also plot something analogous to a mercury injection capillary curve
 ```
-pc=2/M['radius']
+pc=1/M['radius']
 pyplot.figure()
 pyplot.plot(M['sw'],pc)
+pyplot.xlabel('sw')
+pyplot.ylabel('pc')
+pyplot.legend()
 pyplot.show()
 ```
+<img src="https://user-images.githubusercontent.com/5078261/57488921-cc5f7b00-72b4-11e9-8b7c-ca985df4b2f0.png" width="400">
