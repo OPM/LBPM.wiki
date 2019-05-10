@@ -91,3 +91,12 @@ Lattice update rate (total)= 175.009294 MLUPS
 ```
 On a V100 GPU, 175 MFLUPS is not especially fast for `lbpm_color_simulator` -- one can achieve as high as 550 MLUPS per V100 GPU provided that sufficiently large sub-domains are used. In this case the sub-domain is probalby large enough. However, getting full performance often requires an exercise in tuning the flags provided to `mpirun`. Frequently data locality or memory affinity issues are the cause of any loss in performance. Binding processes to cores can sometimes resolve this issue (`-bind-to core` in openMPI) but sometimes more advanced settings are needed (e.g. setting MCA parameters in OpenMPI). Since the optimal settings are particular to your environment, we leave this exercise to the reader.
 
+To verify that the simulation has not failed, read the output file `timelog.csv` into python or manually inspect in from the command line
+```
+cat timelog.csv
+```
+
+Increasing the number of timesteps will allow for simulation of a complete water flooding. To do this, you will need to
+* get the porosity of the sample (printed out by LBPM)
+* multiply the porosity by the number of voxels in your simulation to get the size of a pore volume (in numbe3r voxels)
+* computed the estimated `flux` needed to inject a desired number of pore volumes into the 
