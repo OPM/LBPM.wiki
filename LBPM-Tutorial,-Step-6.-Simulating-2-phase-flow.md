@@ -11,7 +11,7 @@ Color {
     beta  = 0.95;           // controls the interface width 
     F = 0, 0, 0             // controls the external force
     Restart = false         // initialize simulation from restart file?
-    timestepMax = 100000    // maximum number of timesteps to perform before exit
+    timestepMax = 10000    // maximum number of timesteps to perform before exit
     ComponentLabels = 0     // number of immobile component labels in the input image
     ComponentAffinity = -1.0  // wetting condition for each immobile component
 }
@@ -47,6 +47,12 @@ can be restarted.
 
 More detailed information on these capabilities will be covered in subsequent parts of the tutorial. 
 
+There are a variety of ways to run `lbpm_color_simulator`
+* periodic boundary condition with external forcing
+* pressure boundary condition with constant values
+* pressure boundary condition that varies linearly in time
+* boundary condition with constant volumetric flux
 
+Before we run the Color simulation, we first discuss ways to establish initial conditions.
 
 [Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-7.--Morphological--Initial-Conditions-for-2-phase-Flow)
