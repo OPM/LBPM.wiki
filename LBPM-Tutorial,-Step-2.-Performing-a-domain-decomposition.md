@@ -13,6 +13,7 @@ Domain {
    voxel_length = 7.0  // voxel length (in microns)
    ReadValues = 0, 1, 2  // labels within the original image
    WriteValues = 0, 2, 1 // associated labels to be used by LBPM
+   BC = 0                // boundary condition type (0 for periodic)
 }
 ```
 **Note spacing -- spaces should separate assigned variables from `=` and after `,`**
