@@ -26,6 +26,55 @@ To launch the permeability simulation with the desired number of MPI processes, 
 ```
 mpirun -np 8 lbpm_permeability_simulator input.db
 ```
-Successful 
+Successful application should produce output similar to the following
+```
+********************************************************
+Running Single Phase Permeability Calculation 
+********************************************************
+MPI rank=0 will use GPU ID 0 / 4 
+MPI rank=2 will use GPU ID 2 / 4 
+MPI rank=1 will use GPU ID 1 / 4 
+MPI rank=3 will use GPU ID 3 / 4 
+voxel length = 7.000000 micron 
+voxel length = 7.000000 micron 
+Read input media... 
+Initialize from segmented data: solid=0, NWP=1, WP=2 
+Media porosity = 0.113193 
+Initialized solid phase -- Converting to Signed Distance function 
+Domain set.
+Create ScaLBL_Communicator 
+Set up memory efficient layout 
+Allocating distributions 
+Setting up device map and neighbor list 
+Initializing distributions 
+Beginning AA timesteps...
+********************************************************
+     1.772121
+     1.661506
+     1.617379
+     1.592925
+     1.577158
+     1.566075
+     1.557838
+     1.551474
+     1.546413
+     1.542296
+     1.538885
+     1.536013
+     1.533564
+     1.531450
+     1.529606
+     1.527983
+     1.526542
+     1.525253
+     1.524091
+     1.523038
+-------------------------------------------------------------------
+********************************************************
+CPU time = 0.014239 
+Lattice update rate (per core)= 332.605597 MLUPS 
+Lattice update rate (total)= 2660.844780 MLUPS 
+********************************************************
+```
 
 [Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-5.-Assessing-Steady-State-Permeability)
