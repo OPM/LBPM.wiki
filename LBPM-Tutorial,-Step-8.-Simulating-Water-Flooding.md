@@ -2,6 +2,52 @@ In the [previous tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-
 
 The flux boundary condition is determined by using a consistency condition derived for lattice Boltzmann methods to apply a constant pressure over the inlet such that a desired volumetric flow rate is obtained. Measured at the inlet, the volumetric flow rate is exact, since the boundary condition is derived analytically. The unit test `TestFluxBC` verifies that this an exact match is achieved at the boundary. However, if spurious currents arise in the vicinity of the boundary the volumetric flow rate measured through the system will tend not match the boundary value. This will also effect other velocity boundary conditions for the LBM. The best way to overcome this is by using a larger reservoir at the inlet. An inlet layer that is 16-voxels deep would not be an unreasonable choice. For this tutorial we will use a 4-voxel layer, which is the minimum allowed by LBPM when running simulations with non-periodic boundary conditions.
 
-
-
+To simulate the water-flooding, we will use a single GPU on a smaller sub-domain, simply so that the system will be flooded more quickly. The input file `input.db` for this case will be
+```
+Domain {
+   Filename = "mask_water_flooded_water_and_oil.raw"  
+   ReadType = "16bit"  // data type
+   N = 601, 594, 1311  // size of original image
+   nproc = 1, 1, 1     // process grid
+   n = 300, 297, 500   // sub-domain size
+   voxel_length = 7.0  // voxel length (in microns)
+   ReadValues = 0, 1, 2  // labels within the original image
+   WriteValues = 0, 2, 1 // associated labels to be used by LBPM
+   BC = 4                // boundary condition type (0 for flux)
+   Sw = 0.35
+}
+MRT {
+   tau = 1.0
+   F = 0.0, 0.0, 1.0e-5
+   timestepMax = 20000
+   tolerance = 0.01
+}
+Color {
+    tauA = 0.7;             // relaxation time for fluid A (labeled as "1")       
+    tauB = 0.7;             // relaxation time for fluid B (labeled as "2") 
+    rhoA   = 1.0;           // density for fluid A (in lattice units)
+    rhoB   = 1.0;           // density for fluid B (in lattice units)
+    alpha = 1e-3;           // controls the surface tension
+    beta  = 0.95;           // controls the interface width 
+    F = 0, 0, 0             // controls the external force
+    Restart = false         // initialize simulation from restart file?
+    timestepMax = 10000    // maximum number of timesteps to perform before exit
+    ComponentLabels = 0     // number of immobile component labels in the input image
+    ComponentAffinity = -1.0  // wetting condition for each immobile component
+    flux = 10.0               // volumetric flux at the z-inlet in voxels per timestep
+}
+Analysis {
+    analysis_interval = 1000         // Frequency to perform analysis
+    visualization_interval = 100000  // Frequency to write visualization data
+    restart_interval = 1000000       // Frequency to write restart data
+    restart_file = "Restart"         // Filename to use for restart file (will append rank)
+    N_threads    = 4                 // Number of threads to use for analysis
+    load_balance = "independent"     // Load balance method to use: "none", "default", "independent"
+}
+```
+We can now run through the entire workflow with a single input file:
+1. `mpirun -n 1 lbpm_serial_decomp input.db`
+2. `mpirun -np 1 lbpm_morphdrain_pp input.db`
+3. `mpirun -n 1 lbpm_permeability_simulator input.db`
+4. `mpirun -n 1 lbpm_color_simulator input.db`
 
