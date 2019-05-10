@@ -98,5 +98,5 @@ cat timelog.csv
 
 Increasing the number of timesteps will allow for simulation of a complete water flooding. To do this, you will need to
 * get the porosity of the sample (printed out by LBPM)
-* multiply the porosity by the number of voxels in your simulation to get the size of a pore volume (in numbe3r voxels)
-* computed the estimated `flux` needed to inject a desired number of pore volumes into the 
+* multiply the porosity by the number of voxels in your simulation to get the size of a pore volume (in number voxels)
+* computed the estimated `flux` needed to inject a desired number of pore volumes into the system
