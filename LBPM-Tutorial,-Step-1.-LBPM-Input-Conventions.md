@@ -40,7 +40,7 @@ ID.shape = (Nz,Ny,Nx)
 plt.figure(1)
 plt.title('segmented image')
 plt.pcolormesh(ID[300,:,:],cmap='hot')
-plt.grid(True__)
+plt.grid(True)
 plt.axis('equal')
 plt.show()
 ```
