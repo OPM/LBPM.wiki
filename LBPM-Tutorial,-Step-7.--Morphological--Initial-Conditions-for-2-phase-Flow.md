@@ -136,7 +136,7 @@ pyplot.ylabel('pc')
 pyplot.legend()
 pyplot.show()
 ```
-<img src="https://user-images.githubusercontent.com/5078261/57488921-cc5f7b00-72b4-11e9-8b7c-ca985df4b2f0.png" width="400">
+<img src="https://user-images.githubusercontent.com/5078261/57488923-ccf81180-72b4-11e9-8494-4b1c4cc3b7e1.png" width="400">
 
 This morphological data can be produced very quickly and provides a lot of useful information. We can see that a typical pore throat is only about 2--4 voxels across. Based on this we might explore ways to increase the resolution. We could also use the curvature data to inform boundary conditions, or otherwise inform a simulation plan. Carefully planning a simulation will almost always save time and energy.
 
