@@ -31,7 +31,7 @@ Color {
     beta  = 0.95;           // controls the interface width 
     F = 0, 0, 0             // controls the external force
     Restart = false         // initialize simulation from restart file?
-    timestepMax = 10000    // maximum number of timesteps to perform before exit
+    timestepMax = 1000    // maximum number of timesteps to perform before exit
     ComponentLabels = 0     // number of immobile component labels in the input image
     ComponentAffinity = -1.0  // wetting condition for each immobile component
     flux = 10.0               // volumetric flux at the z-inlet in voxels per timestep
@@ -50,4 +50,44 @@ We can now run through the entire workflow with a single input file:
 2. `mpirun -np 1 lbpm_morphdrain_pp input.db`
 3. `mpirun -n 1 lbpm_permeability_simulator input.db`
 4. `mpirun -n 1 lbpm_color_simulator input.db`
+
+For the water-flooding simulation performed by `lbpm_color_simulator`, note that we have chosen `timestepMax = 1000`.  This is not enough time for any interesting dynamics to occur.  It is sufficient to
+1. Evaluate the performance
+2. Verify that you haven't made a mistake
+
+In this case we see the performance reported in million fluid lattice updates per second (MFLUPs)
+```
+********************************************************
+Running Color LBM	
+********************************************************
+MPI rank=0 will use GPU ID 0 / 4 
+voxel length = 7.000000 micron 
+voxel length = 7.000000 micron 
+Read input media... 
+Initialize from segmented data: solid=0, NWP=1, WP=2 
+Media porosity = 0.130172 
+Initialized solid phase -- Converting to Signed Distance function 
+Domain set.
+Create ScaLBL_Communicator 
+Set up memory efficient layout, 6289409 | 6289440 | 45329596 
+Allocating distributions 
+Setting up device map and neighbor list 
+Component labels: 1 
+   label=0, affinity=-1.000000, volume fraction==0.870766
+Initializing distributions 
+Initializing phase field 
+********************************************************
+No. of timesteps: 1000 
+Affinities - rank 0:
+Main: 0
+Thread 1: 16
+....inlet pressure=1.014592 
+-------------------------------------------------------------------
+********************************************************
+CPU time = 0.035938 
+Lattice update rate (per core)= 175.009294 MLUPS 
+Lattice update rate (total)= 175.009294 MLUPS 
+********************************************************
+```
+On a V100 GPU, 175 MFLUPS is not especially fast for `lbpm_color_simulator` -- one can achieve as high as 550 MLUPS per V100 GPU provided that sufficiently large sub-domains are used. In this case the sub-domain is probalby large enough. However, getting full performance often requires an exercise in tuning the flags provided to `mpirun`. Frequently data locality or memory affinity issues are the cause of any loss in performance. Binding processes to cores can sometimes resolve this issue (`-bind-to core` in openMPI) but sometimes more advanced settings are needed (e.g. setting MCA parameters in OpenMPI). Since the optimal settings are particular to your environment, we leave this exercise to the reader.
 
