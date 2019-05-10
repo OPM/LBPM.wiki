@@ -13,6 +13,10 @@ For this tutorial we will use input data from [Digital Rocks Portal](https://www
 ```
 wget  --no-check-certificate https://www.digitalrocksportal.org/projects/172/images/115521/download/
 ```
+If you download the file using `wget` (rather than using the website directly) you will notice that the image is saved to the file `index.html`. In this case we will rename the image
+```
+mv index.html mask_water_flooded_water_and_oil.raw
+```
 Metadata stored on Digital Rocks Portal indicates that the image type is a raw binary file containing 16-bit unsigned integer data. The data is stored as a regular array with width `Nx=601`, height `Ny=594` and the number of slices `Nz=1311`. This information tells us how to read the volumetric image into python.  
 
 1. Load the required modules
