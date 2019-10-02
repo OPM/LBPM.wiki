@@ -1,4 +1,4 @@
-The domain decomposition tool provides several other useful features to facilitate digital rock simulations. The first of these features is to offset from the origin so that particular sub-regions of the input image can be extracted for simulation. This is accomplished by providing the optional `offset` key within the `Domain` section of the input file, e.g.
+The internal domain decomposition tool provides several other useful features to facilitate digital rock simulations. The first of these features is to offset from the origin so that particular sub-regions of the input image can be extracted for simulation. This is accomplished by providing the optional `offset` key within the `Domain` section of the input file, e.g.
 ```
 Domain {
    Filename = "mask_water_flooded_water_and_oil.raw"  
