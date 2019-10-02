@@ -35,7 +35,7 @@ Since it is not possible to perform domain decomposition without this informatio
 
 The size of the simulation domain will not automatically match with the original size of the input image. This is because the simulation domain size is determined from the process grid. In the example above, the total size of the simulated domain will be `600, 594, 600`. Essentially, this means that the code will operate on a sub-region of the original image. 
 
-Once the information input database has been populated, domain decomposition is performed using the tool `lbpm_serial_decomp`, which is launched as follows
+Once the information input database has been populated the domain decomposition procedure can be performed internally by LBPM simulators, or it can be performed in advance using the tool `lbpm_serial_decomp`, which is launched as follows
 ```
 mpirun -n 1 lbpm_serial_decomp input.db
 ```
