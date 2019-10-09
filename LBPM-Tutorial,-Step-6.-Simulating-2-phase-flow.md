@@ -45,6 +45,17 @@ In this case there are essentially three key parameters that a user might potent
 * `restart_interval` determines how often to write LBM distributions to a checkpoint file so that the simulation
 can be restarted. 
 
+Visualization options are provided based on an associated section within the input file
+```
+Visualization {
+    write_silo = true     // write SILO databases with assigned variables
+    save_8bit_raw = true  // write labeled 8-bit binary files with phase assignments
+    save_phase_field = true  // save phase field within SILO database
+    save_pressure = false    // save pressure field within SILO database
+    save_velocity = false    // save velocity field within SILO database
+}
+```
+
 More detailed information on these capabilities will be covered in subsequent parts of the tutorial. 
 
 There are a variety of ways to run `lbpm_color_simulator`
