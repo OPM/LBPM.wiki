@@ -2,7 +2,7 @@ In order to perform simulations using large digital rock images, it is typically
 
 <img src="https://user-images.githubusercontent.com/5078261/57404192-a914cd00-71db-11e9-879f-945f6854de77.png" width="400">
 
-Information regarding the intended domain structure and domain decomposition must be provided to LBPM from an input file.  Input files are available from several of the examples contained in the `example/` directory, usually given the name `input.db`. LBPM relies on a input database structure to provide key information, which are separated by category. The `Domain` category is used to specify information about domain structure, and is required for most tools within LBPM. However, all fields of the input database are not required for all simulation tools. An example of how the `Domain` category of an input database for the Bentheimer rock 
+Information regarding the intended domain structure and domain decomposition must be provided to LBPM from an input file.  Input files are available from several of the examples contained in the `example/` directory, e.g. given the name `input.db`. LBPM relies on a input database structure to provide key information, which are separated by category. The `Domain` category is used to specify information about domain structure, and is required for most tools within LBPM. However, all fields of the input database are not required for all simulation tools. An example of how the `Domain` category of an input database for the Bentheimer rock 
 ```
 Domain {
    Filename = "mask_water_flooded_water_and_oil.raw"  
@@ -33,9 +33,9 @@ Since it is not possible to perform domain decomposition without this informatio
 * `ReadType` (default value assigned to `"8bit"`)
 * `voxel_length` (default value assigned to `1.0`)
 
-The size of the simulation domain will not automatically match with the original size of the input image. This is because the simulation domain size is determined from the process grid. In the example above, the total size of the simulated domain will be `600, 594, 600`. Essentially, this means that the code will operate on a sub-region of the original image. 
+The size of the simulation domain will not automatically match with the original size of the input image. This is because the simulation domain size is determined from the process grid. In the example above, the total size of the simulated domain will be `600, 594, 600`. This means that the code will operate on a sub-region of the original image. 
 
-Once the information input database has been populated the domain decomposition procedure can be performed internally by LBPM simulators, or it can be performed in advance using the tool `lbpm_serial_decomp`, which is launched as follows
+Once the information input database has been populated the domain decomposition procedure can be performed internally by LBPM simulators. In some situations it may be useful to run the domain decomposition separately, for example to verify that the decomposition is being performed in the expected way. It can be performed in advance using the tool `lbpm_serial_decomp`, which is launched as follows
 ```
 mpirun -n 1 lbpm_serial_decomp input.db
 ```
