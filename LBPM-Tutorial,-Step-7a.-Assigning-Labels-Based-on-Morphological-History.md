@@ -1,0 +1,6 @@
+LBPM morphological pre-processing tools include functionality to re-label portions of the solid that are in contact with oil (i.e. the fluid labeled `1`). These assignments are made based on a mapping between the `ComponentLabels` and `HistoryLabels` fields within the `Domain` database structure. Each field is a comma-separated list of values such that a matching number of entries is provided for each of the two fields. For example, if the image contains solid component labels `0, -1, -2`, the input file should be modified to specify what history label should be assigned for each component, e.g.
+```
+    ComponentLabels = 0, -1, -2
+    HistoryLabels = -3, -4, -5
+```
+Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-3`, `-1` will be reassigned as `-4`, etc. The output image (e.g. `.morphdrain.raw`) will therefore contain six distinct solid labels, each of which may be assigned a different wettability. 
