@@ -1,6 +1,20 @@
 LBPM morphological pre-processing tools include functionality to re-label portions of the solid that are in contact with oil (i.e. the fluid labeled `1`). These assignments are made based on a mapping between the `ComponentLabels` and `HistoryLabels` fields within the `Domain` database structure. Each field is a comma-separated list of values such that a matching number of entries is provided for each of the two fields. For example, if the image contains solid component labels `0, -1, -2`, the input file should be modified to specify what history label should be assigned for each component, e.g.
 ```
-    ComponentLabels = 0, -1, -2
-    HistoryLabels = -3, -4, -5
+Domain {
+   Filename = "mask_water_flooded_water_and_oil.raw"  
+   ReadType = "16bit"  // data type
+   N = 601, 594, 1311  // size of original image
+   nproc = 2, 2, 2     // process grid
+   n = 300, 297, 300   // sub-domain size
+   voxel_length = 7.0  // voxel length (in microns)
+   ReadValues = 0, 1, 2  // labels within the original image
+   WriteValues = 0, 2, 1 // associated labels to be used by LBPM
+   InletLayers = 0, 0, 10 // specify 10 layers along the z-inlet
+   checkerSize = 10       // size of the checker to use
+   BC = 0                 // boundary condition type (0 for periodic)
+   ComponentLabels = 0, -1, -2
+   HistoryLabels = -3, -4, -5
+}
 ```
-Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-3`, `-1` will be reassigned as `-4`, etc. The output image (e.g. `.morphdrain.raw`) will therefore contain six distinct solid labels, each of which may be assigned a different wettability. 
+Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-3`, `-1` will be reassigned as `-4`, etc. The output image (e.g. `.morphdrain.raw`) will therefore contain six distinct solid labels, each of which may be assigned a different wettability. For the present image, only label `0` is present, so the only labels in the final image will be `0` and `-3`. Up to 128 different labels may be assigned, based on the fact that the data type `signed char` provides 255 possible values, of which 128 are non-positive. LBPM associates positive labels with mobile components.
+
