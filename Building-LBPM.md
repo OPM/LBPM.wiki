@@ -32,7 +32,7 @@ export LBPM_SILO_DIR=/path/to/silo
 tar -xzvf zlib-1.2.11.tar.gz 
 tar -xzvf hdf5-1.8.12.tar.gz 
 tar -xzvf silo-4.10.2.tar.gz 
-cd ../zlib-1.2.11
+cd zlib-1.2.11
 
 ./configure --prefix=$LBPM_ZLIB_DIR && make && make install
 
