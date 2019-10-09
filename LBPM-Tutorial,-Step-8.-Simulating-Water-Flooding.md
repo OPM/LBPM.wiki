@@ -44,6 +44,8 @@ Analysis {
     N_threads    = 4                 // Number of threads to use for analysis
     load_balance = "independent"     // Load balance method to use: "none", "default", "independent"
 }
+Visualization {
+}
 ```
 We can now run through the entire workflow with a single input file:
 1. `mpirun -n 1 lbpm_serial_decomp input.db`
