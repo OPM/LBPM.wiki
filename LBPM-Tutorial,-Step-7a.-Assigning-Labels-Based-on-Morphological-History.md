@@ -12,13 +12,14 @@ Domain {
    InletLayers = 0, 0, 10 // specify 10 layers along the z-inlet
    checkerSize = 10       // size of the checker to use
    BC = 0                 // boundary condition type (0 for periodic)
-   ComponentLabels = 0, -1, -2
-   HistoryLabels = -3, -4, -5
+   ComponentLabels = 0
+   HistoryLabels = -1
 }
 ```
-Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-3`, `-1` will be reassigned as `-4`, etc. The output image (e.g. `mask_water_flooded_water_and_oil.raw.morphdrain.raw`) will therefore contain six distinct solid labels, each of which may be assigned a different wettability. For the present image, only label `0` is present, so the only labels in the final image will be `0` and `-3`. Up to 128 different labels may be assigned, based on the fact that the data type `signed char` provides 255 possible values, of which 128 are non-positive. LBPM associates positive labels with mobile components.
+Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-1`.  The output image (e.g. `mask_water_flooded_water_and_oil.raw.morphdrain.raw`) will therefore contain two distinct solid labels, each of which may be assigned a different wettability. For the present image, only label `0` is present, so the only labels in the final image will be `0` and `-1`. If the original image contains multiple solid labels (for example, the situation where multiple minerals are present, each with a different label),
+then both `ComponentLabels` and `HistoryLabels` should be vectors. Up to 128 different labels may be assigned, based on the fact that the data type `signed char` provides 255 possible values, of which 128 are non-positive. LBPM associates positive labels with mobile components.
 
-We can check the labels in python
+We can check the labels in python after running `lbpm_morphdrain_pp`
 ```
 import numpy as np
 import matplotlib.pylab as plt
@@ -34,3 +35,6 @@ plt.show()
 ```
 ![](https://user-images.githubusercontent.com/5078261/66949860-3c70ea80-f025-11e9-8be6-fa5f80d42527.png)
 
+We can see that new labels are assigned based on the position of the morphologically-assigned oil (red) and
+water (yellow). At the beginning of the morphological routine, all solid voxels are assigned the label `0`.
+Once the final fluid configuration is established, `lbpm_morphdrain_pp` generates a signed distance map to the oil (i.e. label `1`). Any voxels that are both assigned label `0` and less than two voxels from the oil will be re-assigned the label `-1`. However, since the data is read into python as an unsigned integer (i.e. `np.unit8`) python represents the newly-assigned value `-1` as a positive number `255`. These appear as white in the image above.
