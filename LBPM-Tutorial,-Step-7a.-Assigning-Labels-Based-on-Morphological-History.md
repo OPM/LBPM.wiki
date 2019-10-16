@@ -18,3 +18,19 @@ Domain {
 ```
 Labels in the input image will be assigned a new label based on the fluid history for any voxels that are within a distance of two voxels from the morphologically-assigned non-wetting fluid. When this condition is met, label `0` will be reassigned as `-3`, `-1` will be reassigned as `-4`, etc. The output image (e.g. `mask_water_flooded_water_and_oil.raw.morphdrain.raw`) will therefore contain six distinct solid labels, each of which may be assigned a different wettability. For the present image, only label `0` is present, so the only labels in the final image will be `0` and `-3`. Up to 128 different labels may be assigned, based on the fact that the data type `signed char` provides 255 possible values, of which 128 are non-positive. LBPM associates positive labels with mobile components.
 
+We can check the labels in python
+```
+import numpy as np
+import matplotlib.pylab as plt
+Nx=600
+Ny=594
+Nz=600
+ID = np.fromfile('mask_water_flooded_water_and_oil.raw.morphdrain.raw',dtype = np.uint8)
+plt.figure(1)
+plt.title('morphological drainage')
+plt.pcolormesh(ID[300,:,:],cmap='hot',vmax=3)
+plt.grid(True)
+plt.show()
+```
+![](https://user-images.githubusercontent.com/5078261/66949860-3c70ea80-f025-11e9-8be6-fa5f80d42527.png)
+
