@@ -6,19 +6,19 @@ An example input file `input.db` is included. The `GenerateSphereTest` executabl
 ********************************************************
 Running Sphere Packing pre-processor for LBPM-WIA	
 ********************************************************
-voxel length = 0.002500 micron 
+voxel length = 0.003125 micron 
 Reading the sphere packing 
 Reading the packing file...
 Number of spheres extracted is: 1896
 Domain set.
-Sauter Mean Diameter (computed from sphere packing) = 42.689362 
-Media porosity = 0.359964 
+Sauter Mean Diameter (computed from sphere packing) = 34.151490 
+Media porosity = 0.359970 
 MorphOpen: Initializing with saturation 0.500000 
-Media Porosity: 0.365340 
-Maximum pore size: 17.721579 
+Media Porosity: 0.366707 
+Maximum pore size: 14.075796 
 Performing morphological opening with target saturation 0.500000 
-Final saturation=0.491425
-Final critical radius=6.035290
+Final saturation=0.503602
+Final critical radius=4.793676
 ```
 This will create a single input file `ID.00000`. The sphere pack is fully periodic, which means that it can be repeated arbitrarily many times in any direction and each process should perform identical computations. If we want to run this example with a process grid that is `4x4x4`, we can create `64` copies of this input file as follows
 ```
@@ -37,5 +37,41 @@ MPI_NUMPROCS_FLAG = -n
 MPI_FLAGS = "bind-to core"
 $MPI_LAUNCHER $MPI_NUMPROCS_FLAG 64 $MPI_FLAGS $LBPM_DIR/bin/lbpm_color_simulator input.db
 ```
-
+The output below is for a four-GPU run on an IBM Power8 Minksi node with NVLINK and 4 NVIDIA P100 GPU.
+```
+mpirun -np 4 $MPIARGS  $LBPM_BIN/lbpm_color_simulator input.db
+********************************************************
+Running Color LBM	
+********************************************************
+MPI rank=0 will use GPU ID 0 / 4 
+MPI rank=2 will use GPU ID 2 / 4 
+MPI rank=3 will use GPU ID 3 / 4 
+MPI rank=1 will use GPU ID 1 / 4 
+voxel length = 0.001563 micron 
+voxel length = 0.001563 micron 
+Read input media... 
+Initialize from segmented data: solid=0, NWP=1, WP=2 
+Media porosity = 0.359970 
+Initialized solid phase -- Converting to Signed Distance function 
+Domain set.
+Create ScaLBL_Communicator 
+Set up memory efficient layout, 11795503 | 11795520 | 33386248 
+Allocating distributions 
+Setting up device map and neighbor list 
+Component labels: 1 
+   label=0, affinity=-1.000000, volume fraction==0.652189
+Initializing distributions 
+Initializing phase field 
+********************************************************
+No. of timesteps: 3000 
+Affinities - rank 0:
+Main: 0
+Thread 1: 1
+-------------------------------------------------------------------
+********************************************************
+CPU time = 0.034209 
+Lattice update rate (per core)= 344.810959 MLUPS 
+Lattice update rate (total)= 1379.243836 MLUPS 
+********************************************************
+```
 
