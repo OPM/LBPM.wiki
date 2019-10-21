@@ -74,4 +74,7 @@ Lattice update rate (per core)= 344.810959 MLUPS
 Lattice update rate (total)= 1379.243836 MLUPS 
 ********************************************************
 ```
-
+Example arguments for Open MPI:
+```
+export MPIARGS="--bind-to core --mca pml ob1 --mca btl vader,self,smcuda,openib --mca btl_openib_warn_default_gid_prefix 0 --mca btl_smcuda_use_cuda_ipc_same_gpu 0 --mca btl_openib_want_cuda_gdr 0 --mca btl_openib_cuda_async_recv false --mca btl_smcuda_use_cuda_ipc 0 --mca btl_openib_allow_ib true --mca btl_openib_cuda_rdma_limit 1000 -x LD_LIBRARY_PATH"
+```
