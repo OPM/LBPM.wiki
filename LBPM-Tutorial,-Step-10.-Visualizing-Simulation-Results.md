@@ -18,8 +18,11 @@ Once the file has been opened, any database fields within the file will be visib
 
 ![](https://user-images.githubusercontent.com/5078261/67190357-1f0a9a80-f3f0-11e9-9b7f-18e8911fbb7e.png)
 
-Once the contour has been created, double click the object icon to open the countour plot attributes window. 
+Once the contour has been created, double click the object icon to open the countour plot attributes window. Choose to Select by values and specify `0` as the contour to draw
 
 ![](https://user-images.githubusercontent.com/5078261/67191285-a9073300-f3f1-11e9-8d72-a68b268a0401.png)
 
+Once the attributes have been selected, click the `Draw` button to render the isosurface. Depending on the machine where you are rendering and the size of the image, it may take several minutes to render the window
+
 ![](https://user-images.githubusercontent.com/5078261/67190363-20d45e00-f3f0-11e9-892d-404761839310.png)
+
