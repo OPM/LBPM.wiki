@@ -10,3 +10,16 @@ Visualization {
 ```
 LBPM provides two main options for visualization. The first is the writing of 8-bit raw binary files, which are labeled based on the timestep.  For example, if `visualization_interval = 10000` (specified within the `Analysis` section of the input file) the first 8-bit binary file will be written when `timestep = 1000` and will be named `id_t1000.raw`. Additional files will be written subsequently at the specified interval. Similarly, higher fidelity visualization files are written using the SILO format, which are stored within the directories `vis1000`. The summary file `LBM.visit` enumerates these files so that they can be loaded directly into VisIt or other visualization software. By default, only the phase field will be saved. Visualization for other variables, such as the pressure and velocity fields, can be enabled by setting the associated flags to `true`.
 
+The VisIt software is able to natively read the SILO format. To import the data fields written by LBPM, open the VisIt GUI and select `File > Open file` from the top menu. Then select the `LBM.visit` file that you would like to read
+
+![](https://user-images.githubusercontent.com/5078261/67190352-1c0faa00-f3f0-11e9-8898-de5feceb8b2d.png)
+
+Once the file has been opened, any database fields within the file will be visible from within the program. Here we construct an 3D countour the `phase` field to visualize the boundary of the oil. The menu for the Contour object will show that the data for `phase` is available
+
+![](https://user-images.githubusercontent.com/5078261/67190357-1f0a9a80-f3f0-11e9-9b7f-18e8911fbb7e.png)
+
+Once the contour has been created, double click the object icon to open the countour plot attributes window. 
+
+![](https://user-images.githubusercontent.com/5078261/67191285-a9073300-f3f1-11e9-8d72-a68b268a0401.png)
+
+![](https://user-images.githubusercontent.com/5078261/67190363-20d45e00-f3f0-11e9-892d-404761839310.png)
