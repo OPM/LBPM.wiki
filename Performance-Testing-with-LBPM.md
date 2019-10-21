@@ -24,7 +24,7 @@ This will create a single input file `ID.00000`. The sphere pack is fully period
 ```
 export NRANKS=64
 export BASEID="ID.000"
-for i in `seq -w 0 $NRANKS`; do idfile="$BASEID$i"; echo $idfile; cp ID.00000 $idfile; done
+for i in `seq -w 1 $NRANKS`; do idfile="$BASEID$i"; echo $idfile; cp ID.00000 $idfile; done
 ```
 Note that the value provided for `BASEID` should ensure that the width of the number appended to the files `ID.xxxxx` is five (i.e. should be consistent with `seq -w` output). This provides an identical input geometry for each MPI sub-domain. The `input.db` input file can then be updated to reflect the desired domain structure by altering the process grid.  Within the `Domain` section of the file, specify the 4 x 4 x 4 process grid as follows
 ```
