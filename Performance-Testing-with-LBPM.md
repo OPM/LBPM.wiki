@@ -22,4 +22,20 @@ Final critical radius=6.035290
 ```
 This will create a single input file `ID.00000`. The sphere pack is fully periodic, which means that it can be repeated arbitrarily many times in any direction and each process should perform identical computations. If we want to run this example with a process grid that is `4x4x4`, we can create `64` copies of this input file as follows
 ```
+export NRANKS=64
+export BASEID="ID.000"
+for i in `seq -w 0 $NRANKS`; do idfile="$BASEID$i"; echo $idfile; cp ID.00000 $idfile; done
 ```
+Note that the value provided for `BASEID` should ensure that the width of the number appended to the files `ID.xxxxx` is five (i.e. should be consistent with `seq -w` output). This provides an identical input geometry for each MPI sub-domain. The `input.db` input file can then be updated to reflect the desired domain structure by altering the process grid.  Within the `Domain` section of the file, specify the 4 x 4 x 4 process grid as follows
+```
+    nproc = 4, 4, 4        // Number of processors (Npx,Npy,Npz)
+``` 
+You can then launch 
+```
+MPI_LAUNCHER = mpirun
+MPI_NUMPROCS_FLAG = -n
+MPI_FLAGS = "bind-to core"
+$MPI_LAUNCHER $MPI_NUMPROCS_FLAG 64 $MPI_FLAGS $LBPM_DIR/bin/lbpm_color_simulator input.db
+```
+
+
