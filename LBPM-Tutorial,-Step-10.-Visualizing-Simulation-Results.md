@@ -14,7 +14,7 @@ The VisIt software is able to natively read the SILO format. To import the data 
 
 ![](https://user-images.githubusercontent.com/5078261/67190352-1c0faa00-f3f0-11e9-8898-de5feceb8b2d.png)
 
-Once the file has been opened, any database fields within the file will be visible from within the program. Here we construct an 3D countour the `phase` field to visualize the boundary of the oil. The menu for the Contour object will show that the data for `phase` is available
+Once the file has been opened, any database fields within the file will be visible from within the program. Here we construct an 3D countour the `phase` field to visualize the boundary of the oil. The menu for the Contour object will show that the data for `phase` is available. The pressure and velocity fields will only be visible if they have been explicitly enabled within the simulation options (see `Visualization` details above)
 
 ![](https://user-images.githubusercontent.com/5078261/67190357-1f0a9a80-f3f0-11e9-9b7f-18e8911fbb7e.png)
 
