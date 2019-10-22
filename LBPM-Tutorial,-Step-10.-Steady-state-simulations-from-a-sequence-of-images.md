@@ -78,11 +78,23 @@ Plotting data follows the same procedure as for other CSV data written by LBPM, 
 import pandas as pd
 import numpy as np
 from matplotlib import pyplot
-D=pd.read_csv("timelog.csv",sep=" ")
+D=pd.read_csv("relperm.csv",sep=" ")
 pyplot.figure()
-pyplot.plot(D['krn'])
-pyplot.xlabel('time')
-pyplot.ylabel('water saturation')
+pyplot.plot(D['sat.water'],D['eff.perm.oil'])
+pyplot.plot(D['sat.water'],D['eff.perm.water'])
+pyplot.xlabel('water saturation')
+pyplot.ylabel('effective permeability')
 pyplot.show()
 ```
  Since the number of timesteps that will be required to reach steady state will depend on the flow domain, `capillary_number`, `tolerance`, and `morph_interval`, and other physical parameters for the simulation, it is a good idea to visualize the simulation data to verify based on the time history that the data seems to have reached a steady state.  
+```
+T=pd.read_csv("timelog.csv",sep=" ")
+pyplot.figure()
+pyplot.plot(T['krn'])
+pyplot.plot(T['krw'])
+pyplot.xlabel('time')
+pyplot.ylabel('effective permeability')
+pyplot.show()
+```
+
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-11.-Visualizing-Simulation-Results)
