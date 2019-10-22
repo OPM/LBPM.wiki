@@ -76,3 +76,5 @@ pyplot.ylabel('water saturation')
 pyplot.show()
 ```
 Slight modifications to this code can be used to print out other measures. 
+
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-9.-Restarting-Simulations)
