@@ -40,10 +40,11 @@ Visualization {
 ```
 Once the simulation is launched, it is usually a good idea to check the contents of `timelog.csv` to see that the simulation is behaving in the way you expect. Note that if the code becomes unstable and produces `NaN` the simulation will automatically throw an exception and exit. This usually happens for one of the following reasons:
 * the interfacial tension (as controlled by `alpha`) is too large
-* the pressure drop and/or external force is too large
-* the density ratio is too large
-* the viscosity ratio is too large
+* the pressure drop and/or external force is too large (e.g. can be controlled by `F` or `flux`)
+* the density ratio is too large (determined from densities `rhoA` and `rhoB`)
+* the viscosity ratio is too large (determined from the relaxation times `tauA` and `tauB`)
 * the input labels specified in `ReadValues` `WriteValues` and/or `ComponentLabels` do not match the provided image
+
 To see the contents of the file from the linux command line, the `head` and `tail` commands are useful. The header shows the list of measures 
 ```
 sw krw krn qw qn pw pn
@@ -51,6 +52,7 @@ sw krw krn qw qn pw pn
 0.11884 0.0038021 0.021659 -0.00014818 -0.00084415 0.33068 0.33387
 0.11584 0.0043138 0.025425 -0.00016831 -0.00099196 0.33043 0.33383
 ```
+
 these correspond to
 * `sw` saturation of the water 
 * `krw` effective permeability of the water
@@ -59,6 +61,7 @@ these correspond to
 * `qn` oil flux
 * `pw` water pressure (volume average)
 * `pn` oil pressure (volume average)
+
 Use the `tail` command see the most recent values from the simulator.
 To check the simulation results in more detail, it is possible to plot the values as soon as `lbpm_color_simulator` begins to populate `timelog.csv`. Within python, code to load the time history is as follows
 ```
@@ -72,3 +75,4 @@ pyplot.xlabel('time')
 pyplot.ylabel('water saturation')
 pyplot.show()
 ```
+Slight modifications to this code can be used to print out other measures. 
