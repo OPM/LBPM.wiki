@@ -11,8 +11,8 @@ Domain {
    n = 300, 297, 500   // sub-domain size
    N = 300, 297, 500  // size of original image
    voxel_length = 7.0  // voxel length (in microns)
-   ReadValues = 0, 1, 2  // labels within the original image
-   WriteValues = 0, 1, 2 // associated labels to be used by LBPM
+   ReadValues = -1, 0, 1, 2  // labels within the original image
+   WriteValues = -1, 0, 1, 2 // associated labels to be used by LBPM
    BC = 4                // boundary condition type (0 for flux)
    Sw = 0.35
 }
@@ -32,8 +32,8 @@ Color {
     F = 0, 0, 0             // controls the external force
     Restart = false         // initialize simulation from restart file?
     timestepMax = 1000    // maximum number of timesteps to perform before exit
-    ComponentLabels = 0     // number of immobile component labels in the input image
-    ComponentAffinity = -1.0  // wetting condition for each immobile component
+    ComponentLabels = 0, -1     // number of immobile component labels in the input image
+    ComponentAffinity = -1.0, -0.9  // wetting condition for each immobile component
     flux = -10.0               // volumetric flux at the z-inlet in voxels per timestep
 }
 Analysis {
