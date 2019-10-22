@@ -1,6 +1,6 @@
 It is often useful to generate initial conditions for a 2-phase flow simulation based on a morphological approach. In particular, morphological tools can be used to provide a physical reasonable initial condition in cases where direct experimental observations are not available. These initial configurations are compatible with any of the 2-phase simulation protocols used by `lbpm_color_simulator`. These initialization approaches alter the fluid labels within the input files, writing a new file with the new morphologically assigned labels. 
 
-**Note: when `Restart = true` fluid labels assigned from will not be used by `lbpm_color_simulator`**
+**Note: when `Restart = true` fluid labels assigned from the 8-bit image data will not be used by `lbpm_color_simulator`. Restart functionality is intended to initialize the system by matching the previous simulation state as closely as possible** 
 
 There are currently three morphological pre-processors in LBPM
 * `lbpm_morphdrain_pp` -- initialize fluid configuration based on morphological drainage
