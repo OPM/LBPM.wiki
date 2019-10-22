@@ -158,4 +158,4 @@ pyplot.show()
 
 This morphological data can be produced very quickly and provides a lot of useful information. We can see that a typical pore throat is only about 2--4 voxels across. Based on this we might explore ways to increase the resolution. We could also use the curvature data to inform boundary conditions, or otherwise inform a simulation plan. Carefully planning a simulation will almost always save time and energy.
 
-[Proceed to next step in tutorial.](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-8.-Simulating-Water-Flooding)
+[Proceed to next step in tutorial.](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-7a.-Assigning-Labels-Based-on-Morphological-History)
