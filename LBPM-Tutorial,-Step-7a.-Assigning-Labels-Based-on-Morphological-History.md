@@ -38,3 +38,4 @@ plt.show()
 We can see that new labels are assigned based on the position of the morphologically-assigned oil (red) and
 water (yellow). At the beginning of the morphological routine, all solid voxels are assigned the label `0`.
 Once the final fluid configuration is established, `lbpm_morphdrain_pp` generates a signed distance map to the oil (i.e. label `1`). Any voxels that are both assigned label `0` and less than two voxels from the oil will be re-assigned the label `-1`. However, since the data is read into python as an unsigned integer (i.e. `np.unit8`) python represents the newly-assigned value `-1` as the positive number `255`. These appear as white in the image above.
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-8.-Simulating-Water-Flooding-(Part-I))
