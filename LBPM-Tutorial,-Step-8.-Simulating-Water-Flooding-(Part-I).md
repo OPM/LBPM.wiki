@@ -2,7 +2,6 @@ In the [previous tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-
 
 The flux boundary condition is determined by using a consistency condition derived for lattice Boltzmann methods to apply a constant pressure over the inlet such that a desired volumetric flow rate is obtained. Measured at the inlet, the volumetric flow rate is exact, since the boundary condition is derived analytically. The unit test `TestFluxBC` verifies that this an exact match is achieved at the boundary. However, if spurious currents arise in the vicinity of the boundary the volumetric flow rate measured through the system will tend not match the boundary value. This will also effect other velocity boundary conditions for the LBM. The best way to overcome this is by using a larger reservoir at the inlet. An inlet layer that is 16-voxels deep would not be an unreasonable choice. For this tutorial we will use a 4-voxel layer, which is the minimum allowed by LBPM when running simulations with non-periodic boundary conditions.
 
-[Proceed to next step in the tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-8.-Simulating-Water-Flooding-(Part-II))
 To simulate the water-flooding, we will use a single GPU on a smaller sub-domain, simply so that the system will be flooded more quickly. The input file `input.db` for this case will be
 ```
 Domain {
@@ -107,3 +106,5 @@ Increasing the number of timesteps will allow for simulation of a complete water
 * multiply the porosity by the number of voxels in your simulation to get the size of a pore volume (in number voxels)
 * based on `flux`, determine the estimated `timestepMax` needed to inject one pore volumes into the system
 * update `input.db` and re-run the simulation.
+
+[Proceed to next step in the tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-8.-Simulating-Water-Flooding-(Part-II))
