@@ -5,14 +5,14 @@ The flux boundary condition is determined by using a consistency condition deriv
 To simulate the water-flooding, we will use a single GPU on a smaller sub-domain, simply so that the system will be flooded more quickly. The input file `input.db` for this case will be
 ```
 Domain {
-   Filename = "mask_water_flooded_water_and_oil.raw"  
-   ReadType = "16bit"  // data type
-   N = 601, 594, 1311  // size of original image
+   Filename = "mask_water_flooded_water_and_oil.raw.morphdrain.raw"  
+   ReadType = "8bit"  // data type
    nproc = 1, 1, 1     // process grid
    n = 300, 297, 500   // sub-domain size
+   N = 300, 297, 500  // size of original image
    voxel_length = 7.0  // voxel length (in microns)
    ReadValues = 0, 1, 2  // labels within the original image
-   WriteValues = 0, 2, 1 // associated labels to be used by LBPM
+   WriteValues = 0, 1, 2 // associated labels to be used by LBPM
    BC = 4                // boundary condition type (0 for flux)
    Sw = 0.35
 }
@@ -47,11 +47,12 @@ Analysis {
 Visualization {
 }
 ```
-We can now run through the entire workflow with a single input file:
-1. `mpirun -n 1 lbpm_serial_decomp input.db`
-2. `mpirun -np 1 lbpm_morphdrain_pp input.db`
-3. `mpirun -n 1 lbpm_permeability_simulator input.db`
-4. `mpirun -n 1 lbpm_color_simulator input.db`
+In this case, changes have been made to the `Domain` section of the input database so that results from the morphological drainage are used as input.  Several lines must be updated to use the data written by `lbpm_morphdrain_pp` instead of the original image:
+*   `Filename = "mask_water_flooded_water_and_oil.raw.morphdrain.raw" `
+*   `ReadType = "8bit" `
+*   `ReadValues = 0, 1, 2  `
+*   `N = 300, 297, 500`
+
 
 For the water-flooding simulation performed by `lbpm_color_simulator`, note that we have chosen `timestepMax = 1000`.  This is not enough time for any interesting dynamics to occur.  It is sufficient to
 1. Evaluate the performance
