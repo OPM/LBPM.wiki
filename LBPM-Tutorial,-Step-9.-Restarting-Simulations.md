@@ -58,4 +58,6 @@ Visualization {
 ```
 In general, any of the simulation parameters can be changed. However, it is not possible to alter the domain structure and restart, since the structure restart file assumes that the domain structure will not change. Put another way, you are free to modify any parameter set within the `Color` section of the input file, but you should not attempt to restart after modifying any parameter contained within the `Domain` section. For example, if it is necessary to restart with a different boundary condition, consider saving an 8-bit binary file and providing this as the input `Filename` for a new simulation.
 
+[Proceed to next step in tutorial](https://github.com/OPM/LBPM/wiki/LBPM-Tutorial,-Step-10.-Steady-state-simulations-from-a-sequence-of-images)
+
  
