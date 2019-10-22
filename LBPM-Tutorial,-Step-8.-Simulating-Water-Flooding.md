@@ -34,7 +34,7 @@ Color {
     timestepMax = 1000    // maximum number of timesteps to perform before exit
     ComponentLabels = 0     // number of immobile component labels in the input image
     ComponentAffinity = -1.0  // wetting condition for each immobile component
-    flux = 10.0               // volumetric flux at the z-inlet in voxels per timestep
+    flux = -10.0               // volumetric flux at the z-inlet in voxels per timestep
 }
 Analysis {
     analysis_interval = 1000         // Frequency to perform analysis
@@ -53,6 +53,8 @@ In this case, changes have been made to the `Domain` section of the input databa
 *   `ReadValues = 0, 1, 2  `
 *   `N = 300, 297, 500`
 
+
+Note that the convention for `flux` is relative to the flux of oil.  This means that a negative flux corresponds to water injection and positive flux corresponds to oil injection. 
 
 For the water-flooding simulation performed by `lbpm_color_simulator`, note that we have chosen `timestepMax = 1000`.  This is not enough time for any interesting dynamics to occur.  It is sufficient to
 1. Evaluate the performance
